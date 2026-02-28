@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}灵感列表{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">✨ 灵感列表</h1>
+    <div class="row">
+        {% for inspiration in inspirations %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ inspiration.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">来源：{{ inspiration.source|default:"未知" }}</h6>
+                        <p class="card-text">{{ inspiration.pain_point|truncatechars:80 }}</p >
+                        <a href="{% url 'detail' inspiration.pk %}" class="btn btn-primary btn-sm">查看详情</a >
+                    </div>
+                    <div class="card-footer text-muted small">
+                        创建于 {{ inspiration.created_at|date:"Y-m-d" }}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col">
+                <p class="text-muted">还没有灵感，快去 <a href="/admin/inspirations/inspiration/add/">后台添加</a > 吧！</p >
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

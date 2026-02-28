@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ inspiration.title }}{% endblock %}
+
+{% block content %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href=" 'list' %}">首页</a ></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ inspiration.title }}</li>
+        </ol>
+    </nav>
+
+    <article class="card">
+        <div class="card-body">
+            <h1 class="card-title">{{ inspiration.title }}</h1>
+            <h6 class="card-subtitle mb-3 text-muted">来源：{{ inspiration.source|default:"未知" }}</h6>
+            
+            <hr>
+            <section class="mb-4">
+                <h5>🎯 痛点</h5>
+                <p>{{ inspiration.pain_point|linebreaks }}</p >
+            </section>
+            
+            <section class="mb-4">
+                <h5>💡 实现思路</h5>
+                <p>{{ inspiration.solution|linebreaks }}</p >
+            </section>
+            
+            {% if inspiration.reference %}
+            <section class="mb-4">
+                <h5>📎 参考案例</h5>
+                <p>{{ inspiration.reference|linebreaks }}</p >
+            </section>
+            {% endif %}
+            
+            <div class="text-muted small">
+                创建时间：{{ inspiration.created_at|date:"Y-m-d H:i" }}
+                {% if inspiration.updated_at != inspiration.created_at %}
+                    <br>更新时间：{{ inspiration.updated_at|date:"Y-m-d H:i" }}
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="{% url 'list' %}" class="btn btn-secondary">← 返回列表</a >
+            {% if user.is_authenticated %}
+                <a href="/admin/inspirations/inspiration/{{ inspiration.pk }}/change/" class="btn btn-warning btn-sm">编辑</a >
+                <a href="/admin/inspirations/inspiration/{{ inspiration.pk }}/delete/" class="btn btn-danger btn-sm">删除</a >
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}

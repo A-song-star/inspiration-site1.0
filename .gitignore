@@ -1,0 +1,22 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 数据库
+*.mysql
+db.mysql
+
+# 虚拟环境
+venv/
+env/
+myenv/
+
+# Django 静态文件
+staticfiles/
+
+# 本地设置
+local_settings.py
+
+# IDE 配置文件
+.vscode/
+.idea/
